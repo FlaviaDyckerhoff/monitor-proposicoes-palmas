@@ -28,7 +28,7 @@ const CONTROLE03_BASIC_AUTH = process.env.CONTROLE03_BASIC_AUTH || '';
 const API_BASE = 'https://palmas.nexlegis.com.br/api';
 const SITE_BASE = 'https://palmas.nexlegis.com.br';
 function escapeHtml(str) {
-  return (str || '').toString()
+  return require('./email_text_js').decodeHtmlText((str || '').toString())
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -47,7 +47,7 @@ function salvarEstado(estado) {
 }
 
 function escapeHtml(value) {
-  return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return require('./email_text_js').decodeHtmlText(String(value ?? '')).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function numeroInteiro(p) {
@@ -175,7 +175,7 @@ function anotarClientesCitados(proposicoes) {
 }
 
 function mlEscapeHtmlClienteDestaque(valor) {
-  return String(valor ?? '')
+  return require('./email_text_js').decodeHtmlText(String(valor ?? ''))
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -474,7 +474,7 @@ function radar03SemNovidadeUrl() {
 }
 
 function radar03Escape(valor) {
-  return String(valor ?? '')
+  return require('./email_text_js').decodeHtmlText(String(valor ?? ''))
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
